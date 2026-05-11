@@ -1,0 +1,10 @@
+﻿<Application x:Class="DriverManager.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DriverManager.App.Converters">
+    <Application.Resources>
+        <c:BoolToVisibilityConverter x:Key="BoolToVisConverter"/>
+        <c:NullToCollapsedConverter x:Key="NullToCollapsedConverter"/>
+        <c:InverseBoolConverter x:Key="InverseBoolConverter"/>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,44 @@
+<UserControl x:Class="DriverManager.App.Views.EventLogTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="8">
+            <Button Content="Consultar" Command="{Binding LoadCommand}" Padding="12,4" DockPanel.Dock="Left"/>
+            <CheckBox Content="Crítico" Margin="12,0,0,0" VerticalAlignment="Center" IsChecked="{Binding IncludeCritical}"/>
+            <CheckBox Content="Error" Margin="8,0,0,0" VerticalAlignment="Center" IsChecked="{Binding IncludeErrors}"/>
+            <CheckBox Content="Warning" Margin="8,0,0,0" VerticalAlignment="Center" IsChecked="{Binding IncludeWarnings}"/>
+            <DatePicker Margin="12,0,0,0" SelectedDate="{Binding Since}"/>
+            <TextBlock Text="→" Margin="6,0" VerticalAlignment="Center"/>
+            <DatePicker SelectedDate="{Binding Until}"/>
+        </DockPanel>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Entries}"
+                  SelectedItem="{Binding Selected, Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True" Margin="8,0,8,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Fecha" Binding="{Binding Timestamp, StringFormat='yyyy-MM-dd HH:mm:ss'}" Width="160"/>
+                <DataGridTextColumn Header="Nivel" Binding="{Binding Level}" Width="80"/>
+                <DataGridTextColumn Header="Origen" Binding="{Binding ProviderName}" Width="240"/>
+                <DataGridTextColumn Header="Event ID" Binding="{Binding EventId}" Width="80"/>
+                <DataGridTextColumn Header="Log" Binding="{Binding LogName}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Margin="8" Padding="8" Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1"
+                Visibility="{Binding Selected, Converter={StaticResource NullToCollapsedConverter}}">
+            <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                <TextBlock Text="{Binding Selected.Message}" TextWrapping="Wrap" FontFamily="Consolas"/>
+            </ScrollViewer>
+        </Border>
+
+        <TextBlock Grid.Row="3" Margin="8" Text="{Binding ErrorMessage}" Foreground="#FF884400"
+                   Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsedConverter}}"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{877A539E-9221-4517-AE33-E7D199944C65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriverManager.Core", "src\DriverManager.Core\DriverManager.Core.csproj", "{ED195E10-1CD9-4632-9F0B-C97A6009DFDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriverManager.Os", "src\DriverManager.Os\DriverManager.Os.csproj", "{40FB9446-E377-485D-BA51-9DFC1546245C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriverManager.App", "src\DriverManager.App\DriverManager.App.csproj", "{9215CB4A-640A-48C7-AE5A-D3EAC73BDAF2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0F9D7168-5C36-4472-B729-1CCFB2F37A72}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriverManager.Core.Tests", "tests\DriverManager.Core.Tests\DriverManager.Core.Tests.csproj", "{8657F758-F609-401C-990F-A59B766C9A4D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriverManager.Os.Tests", "tests\DriverManager.Os.Tests\DriverManager.Os.Tests.csproj", "{F2871050-760B-4EE2-8E32-D976DB7587C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ED195E10-1CD9-4632-9F0B-C97A6009DFDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED195E10-1CD9-4632-9F0B-C97A6009DFDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED195E10-1CD9-4632-9F0B-C97A6009DFDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED195E10-1CD9-4632-9F0B-C97A6009DFDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40FB9446-E377-485D-BA51-9DFC1546245C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40FB9446-E377-485D-BA51-9DFC1546245C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40FB9446-E377-485D-BA51-9DFC1546245C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40FB9446-E377-485D-BA51-9DFC1546245C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9215CB4A-640A-48C7-AE5A-D3EAC73BDAF2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9215CB4A-640A-48C7-AE5A-D3EAC73BDAF2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9215CB4A-640A-48C7-AE5A-D3EAC73BDAF2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9215CB4A-640A-48C7-AE5A-D3EAC73BDAF2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8657F758-F609-401C-990F-A59B766C9A4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8657F758-F609-401C-990F-A59B766C9A4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8657F758-F609-401C-990F-A59B766C9A4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8657F758-F609-401C-990F-A59B766C9A4D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2871050-760B-4EE2-8E32-D976DB7587C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2871050-760B-4EE2-8E32-D976DB7587C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2871050-760B-4EE2-8E32-D976DB7587C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2871050-760B-4EE2-8E32-D976DB7587C8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{ED195E10-1CD9-4632-9F0B-C97A6009DFDE} = {877A539E-9221-4517-AE33-E7D199944C65}
+		{40FB9446-E377-485D-BA51-9DFC1546245C} = {877A539E-9221-4517-AE33-E7D199944C65}
+		{9215CB4A-640A-48C7-AE5A-D3EAC73BDAF2} = {877A539E-9221-4517-AE33-E7D199944C65}
+		{8657F758-F609-401C-990F-A59B766C9A4D} = {0F9D7168-5C36-4472-B729-1CCFB2F37A72}
+		{F2871050-760B-4EE2-8E32-D976DB7587C8} = {0F9D7168-5C36-4472-B729-1CCFB2F37A72}
+	EndGlobalSection
+EndGlobal

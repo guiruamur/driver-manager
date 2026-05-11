@@ -1,0 +1,52 @@
+<Window x:Class="DriverManager.App.Dialogs.InstallDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Instalar drivers" Height="600" Width="800"
+        AllowDrop="True"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="180"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="12" Background="#FFF8FAFC" BorderBrush="#FF94A3B8"
+                BorderThickness="2" CornerRadius="8"
+                AllowDrop="True"
+                Drop="DropZone_Drop"
+                DragOver="DropZone_DragOver">
+            <Grid>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Arrastra aquí un archivo .inf, .zip o carpeta"
+                               FontSize="16" Margin="0,0,0,8" HorizontalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="Examinar .inf" Command="{Binding BrowseForFileCommand}" Padding="12,6" Margin="4"/>
+                        <Button Content="Examinar .zip" Command="{Binding BrowseForZipCommand}" Padding="12,6" Margin="4"/>
+                        <Button Content="Examinar carpeta" Command="{Binding BrowseForFolderCommand}" Padding="12,6" Margin="4"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Rows}"
+                  AutoGenerateColumns="False" Margin="12,0,12,0">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="Instalar" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
+                <DataGridTextColumn Header="Archivo" Binding="{Binding FileName}" Width="200" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Clase" Binding="{Binding ClassName}" Width="120" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Versión" Binding="{Binding Version}" Width="160" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Resultado" Binding="{Binding Result}" Width="*" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" Margin="12">
+            <TextBlock DockPanel.Dock="Left" Text="{Binding StatusMessage}" VerticalAlignment="Center"/>
+            <Button DockPanel.Dock="Right" Content="Cerrar" Padding="16,6"
+                    Margin="4,0,0,0" Click="CloseButton_Click"/>
+            <Button DockPanel.Dock="Right" Content="Instalar seleccionados"
+                    Command="{Binding InstallSelectedCommand}" Padding="16,6"
+                    IsEnabled="{Binding IsWorking, Converter={StaticResource InverseBoolConverter}}"/>
+        </DockPanel>
+    </Grid>
+</Window>
